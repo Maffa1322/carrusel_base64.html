@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel Dinámico con Imágenes Base64</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+        }
+
+        /* Contenedor principal del carrusel */
+        .carrusel-contenedor {
+            position: relative;
+            max-width: 800px; /* Define el ancho visible */
+            width: 90%;
+            overflow: hidden; /* **Clave:** Oculta las imágenes que están fuera de la vista */
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Contenedor de las imágenes (la lista que se va a desplazar) */
+        .carrusel-imagenes {
+            display: flex; /* Coloca todas las imágenes en una fila */
+            transition: transform 0.5s ease-in-out; /* Animación de desplazamiento */
+        }
+
+        /* Estilo de cada elemento de imagen (li) */
+        .imagen-item {
+            min-width: 100%; /* Cada imagen ocupa exactamente el 100% del contenedor visible */
+            list-style: none; /* Quita los puntos de la lista */
+        }
+
+        .imagen-item img {
+            width: 100%;
+            /* Ajusta la altura para que las imágenes no se estiren si tienen diferentes proporciones */
+            height: 400px; /* Altura fija para el ejemplo */
+            object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+            display: block;
+        }
+
+        /* Estilos de los botones de flecha */
+        .carrusel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 10; /* Asegura que los botones estén por encima de las imágenes */
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .carrusel-btn:hover {
+            opacity: 1;
+        }
+
+        #btn-atras {
+            left: 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        #btn-adelante {
+            right: 0;
+            border-radius: 10px 0 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carrusel-contenedor">
+        
+        <button id="btn-atras" class="carrusel-btn">&#10094;</button>
+
+        <ul class="carrusel-imagenes" id="lista-imagenes">
+            
+            <li class="imagen-item">
+                <img src="https://images.pexels.com/photos/1526713/pexels-photo-1526713.jpeg?cs=srgb&dl=pexels-francesco-ungaro-1526713.jpg&fm=jpg" alt="Paisaje 1">
+            </li>
+            
+            <li class="imagen-item">
+                <img src="https://cdn.pixabay.com/photo/2023/03/16/08/42/camping-7856198_640.jpg" alt="Paisaje 2">
+            </li>
+            
+            <li class="imagen-item">
+                <img src="https://i.pinimg.com/236x/93/a5/f5/93a5f52445124a6b9240def840003a05.jpg" alt="Paisaje 3">
+            </li>
+            
+            <li class="imagen-item">
+                <img src="https://i.pinimg.com/736x/c0/df/56/c0df566cc75fcc1104eecde6f28f9b0d.jpg" alt="Paisaje 4">
+            </li>
+        </ul>
+
+        <button id="btn-adelante" class="carrusel-btn">&#10095;</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Seleccionar elementos clave del DOM
+            const listaImagenes = document.getElementById('lista-imagenes');
+            const btnAdelante = document.getElementById('btn-adelante');
+            const btnAtras = document.getElementById('btn-atras');
+            // Cuenta el número de imágenes (elementos <li>)
+            const totalImagenes = document.querySelectorAll('.imagen-item').length;
+            
+            // 2. Variable de estado para rastrear la imagen actual
+            let indiceActual = 0;
+
+            // 3. Función principal para desplazar el carrusel
+            function actualizarCarrusel() {
+                // Calcula el desplazamiento horizontal necesario. 
+                // Cada imagen es el 100% del ancho.
+                const desplazamiento = -indiceActual * 100;
+                listaImagenes.style.transform = `translateX(${desplazamiento}%)`;
+            }
+
+            // 4. Evento para el botón de avance
+            btnAdelante.addEventListener('click', function() {
+                // Si no es la última imagen, avanza
+                if (indiceActual < totalImagenes - 1) {
+                    indiceActual++;
+                } else {
+                    // Si es la última, vuelve a la primera (efecto loop)
+                    indiceActual = 0; 
+                }
+                actualizarCarrusel();
+            });
+
+            // 5. Evento para el botón de retroceso
+            btnAtras.addEventListener('click', function() {
+                // Si no es la primera imagen, retrocede
+                if (indiceActual > 0) {
+                    indiceActual--;
+                } else {
+                    // Si es la primera, va a la última (efecto loop)
+                    indiceActual = totalImagenes - 1; 
+                }
+                actualizarCarrusel();
+            });
+            
+            // Inicializa la posición del carrusel al cargar la página
+            actualizarCarrusel();
+        });
+    </script>
+
+</body>
+</html>
